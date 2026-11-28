@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowButton } from "@/components/ArrowButton";
 import { StaggeredText } from "@/components/StaggeredText";
-import { hero } from "@/data/site";
+import { hero, publicAsset } from "@/data/site";
 
 /**
  * Home hero — full-viewport looping background video, the "100%" / cycling
@@ -27,7 +27,7 @@ export function Hero() {
     <section className="relative flex h-screen w-full flex-col justify-end overflow-hidden bg-ink">
       <div className="absolute inset-0">
         <video
-          src="/assets/videos/hero.mp4"
+          src={publicAsset("/assets/videos/hero.mp4")}
           autoPlay
           loop
           muted

@@ -3,9 +3,14 @@
 import { useState } from "react";
 import { Badge } from "@/components/Badge";
 import { Reveal } from "@/components/Reveal";
-import { howWeWork } from "@/data/site";
+import { howWeWork, publicAsset } from "@/data/site";
 
-const IMAGES = ["/assets/images/hww-02.webp", "/assets/images/hww-03.webp", "/assets/images/hww-04.webp", "/assets/images/hww-05.webp"];
+const IMAGES = [
+  publicAsset("/assets/images/hww-02.webp"),
+  publicAsset("/assets/images/hww-03.webp"),
+  publicAsset("/assets/images/hww-04.webp"),
+  publicAsset("/assets/images/hww-05.webp"),
+];
 
 /** "Our process" — number-led accordion with a crossfading step image. */
 export function Process() {

@@ -6,7 +6,7 @@ import { Closing } from "@/components/home/Closing";
 import { PageHero } from "@/components/PageHero";
 import { Process } from "@/components/how-we-work/Process";
 import { Reveal } from "@/components/Reveal";
-import { howWeWork, pageMeta } from "@/data/site";
+import { howWeWork, pageMeta, publicAsset } from "@/data/site";
 
 export const metadata: Metadata = pageMeta.howWeWork;
 
@@ -24,7 +24,7 @@ export default function HowWeWorkPage() {
             <div className="w-full overflow-hidden rounded-[10px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/assets/images/hww-01.webp"
+                src={publicAsset("/assets/images/hww-01.webp")}
                 alt=""
                 loading="lazy"
                 className="h-full w-full object-cover"

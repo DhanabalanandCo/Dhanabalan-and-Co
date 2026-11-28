@@ -1,10 +1,18 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SvgSprite } from "@/components/SvgSprite";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { SiteHeader } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { pageMeta } from "@/data/site";
+import { pageMeta, publicAsset } from "@/data/site";
+
+const aspekta = localFont({
+  src: "../../public/fonts/aspekta-variable.woff2",
+  variable: "--font-aspekta",
+  weight: "100 900",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -14,10 +22,10 @@ export const metadata: Metadata = {
   description: pageMeta.home.description,
   icons: {
     icon: [
-      { url: "/assets/images/favicon-light.png", media: "(prefers-color-scheme: light)" },
-      { url: "/assets/images/favicon-dark.png", media: "(prefers-color-scheme: dark)" },
+      { url: publicAsset("/assets/images/favicon-light.png"), media: "(prefers-color-scheme: light)" },
+      { url: publicAsset("/assets/images/favicon-dark.png"), media: "(prefers-color-scheme: dark)" },
     ],
-    apple: "/assets/images/apple-touch-icon.png",
+    apple: publicAsset("/assets/images/apple-touch-icon.png"),
   },
   robots: { index: true, follow: true },
 };
@@ -30,7 +38,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={aspekta.variable}>
       <body>
         <SvgSprite />
         <SmoothScroll />

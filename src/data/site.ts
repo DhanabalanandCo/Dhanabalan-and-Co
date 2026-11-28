@@ -6,6 +6,9 @@
  * touching component markup.
  */
 
+export const publicAsset = (path: string) =>
+  `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+
 export const company = {
   name: "EquitiFy",
   fullName: "EquitiFy Assets",
@@ -98,27 +101,27 @@ export const accessPoints = [
 /* Home — tenants marquee                                              */
 /* ------------------------------------------------------------------ */
 export const tenants = [
-  { name: "FedEx", img: "/assets/images/tenant-fedex.webp" },
-  { name: "Five Guys", img: "/assets/images/tenant-five-guys.webp" },
-  { name: "McDonald's", img: "/assets/images/tenant-mcdonalds.webp" },
-  { name: "Exxon", img: "/assets/images/tenant-exxon.webp" },
-  { name: "Take 5 Oil", img: "/assets/images/tenant-take-5-oil.webp" },
-  { name: "QuikTrip", img: "/assets/images/tenant-quiktrip.webp" },
-  { name: "Sherwin-Williams", img: "/assets/images/tenant-sherwin-williams.webp" },
-  { name: "Cracker Barrel", img: "/assets/images/tenant-cracker-barrel.webp" },
-  { name: "Outback", img: "/assets/images/tenant-outback.webp" },
-  { name: "Chili's", img: "/assets/images/tenant-chilis.webp" },
-  { name: "Portillo's", img: "/assets/images/tenant-portillos.webp" },
-  { name: "Kwik Kar", img: "/assets/images/tenant-kwik-kar.webp" },
-  { name: "Murphy USA", img: "/assets/images/tenant-murphy-usa.webp" },
-  { name: "Taco Bell", img: "/assets/images/tenant-taco-bell.webp" },
-  { name: "Pizza Hut", img: "/assets/images/tenant-pizza-hut.webp" },
-  { name: "Bird Call", img: "/assets/images/tenant-bird-call.webp" },
-  { name: "Valero", img: "/assets/images/tenant-valero.webp" },
-  { name: "First Watch", img: "/assets/images/tenant-first-watch.webp" },
-  { name: "Chipotle", img: "/assets/images/tenant-chipotle.webp" },
-  { name: "Starbucks", img: "/assets/images/tenant-starbucks.webp" },
-  { name: "Subway", img: "/assets/images/tenant-subway.webp" },
+  { name: "FedEx", img: publicAsset("/assets/images/tenant-fedex.webp") },
+  { name: "Five Guys", img: publicAsset("/assets/images/tenant-five-guys.webp") },
+  { name: "McDonald's", img: publicAsset("/assets/images/tenant-mcdonalds.webp") },
+  { name: "Exxon", img: publicAsset("/assets/images/tenant-exxon.webp") },
+  { name: "Take 5 Oil", img: publicAsset("/assets/images/tenant-take-5-oil.webp") },
+  { name: "QuikTrip", img: publicAsset("/assets/images/tenant-quiktrip.webp") },
+  { name: "Sherwin-Williams", img: publicAsset("/assets/images/tenant-sherwin-williams.webp") },
+  { name: "Cracker Barrel", img: publicAsset("/assets/images/tenant-cracker-barrel.webp") },
+  { name: "Outback", img: publicAsset("/assets/images/tenant-outback.webp") },
+  { name: "Chili's", img: publicAsset("/assets/images/tenant-chilis.webp") },
+  { name: "Portillo's", img: publicAsset("/assets/images/tenant-portillos.webp") },
+  { name: "Kwik Kar", img: publicAsset("/assets/images/tenant-kwik-kar.webp") },
+  { name: "Murphy USA", img: publicAsset("/assets/images/tenant-murphy-usa.webp") },
+  { name: "Taco Bell", img: publicAsset("/assets/images/tenant-taco-bell.webp") },
+  { name: "Pizza Hut", img: publicAsset("/assets/images/tenant-pizza-hut.webp") },
+  { name: "Bird Call", img: publicAsset("/assets/images/tenant-bird-call.webp") },
+  { name: "Valero", img: publicAsset("/assets/images/tenant-valero.webp") },
+  { name: "First Watch", img: publicAsset("/assets/images/tenant-first-watch.webp") },
+  { name: "Chipotle", img: publicAsset("/assets/images/tenant-chipotle.webp") },
+  { name: "Starbucks", img: publicAsset("/assets/images/tenant-starbucks.webp") },
+  { name: "Subway", img: publicAsset("/assets/images/tenant-subway.webp") },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -197,7 +200,7 @@ export const stats: {
 export const divisions = {
   badge: "DIVISIONS",
   heading: "Full Cycle Under One Point of Contact",
-  image: "/assets/images/divisions.webp",
+  image: publicAsset("/assets/images/divisions.webp"),
   items: [
     {
       title: "Deal Sourcing",
@@ -250,7 +253,7 @@ export const deals: Deal[] = [
     location: "Richardson, TX",
     type: "Retail",
     slug: "shops-at-eastside",
-    img: "/assets/images/deal-shops-at-eastside.webp",
+    img: publicAsset("/assets/images/deal-shops-at-eastside.webp"),
     overlay: "grey",
   },
   {
@@ -258,7 +261,7 @@ export const deals: Deal[] = [
     location: "McKinney, TX",
     type: "Retail",
     slug: "district-121",
-    img: "/assets/images/deal-district-121.png",
+    img: publicAsset("/assets/images/deal-district-121.png"),
     overlay: "green",
   },
   {
@@ -266,7 +269,7 @@ export const deals: Deal[] = [
     location: "McKinney, TX",
     type: "Entertainment",
     slug: "hub-121",
-    img: "/assets/images/deal-hub-121.webp",
+    img: publicAsset("/assets/images/deal-hub-121.webp"),
     overlay: "orange",
   },
   {
@@ -274,7 +277,7 @@ export const deals: Deal[] = [
     location: "Arlington, TX",
     type: "Gas Station",
     slug: "quik-trip",
-    img: "/assets/images/deal-quik-trip.webp",
+    img: publicAsset("/assets/images/deal-quik-trip.webp"),
     overlay: "grey",
   },
   {
@@ -282,7 +285,7 @@ export const deals: Deal[] = [
     location: "Allen, TX",
     type: "Gas Station",
     slug: "7-eleven",
-    img: "/assets/images/deal-7-eleven.webp",
+    img: publicAsset("/assets/images/deal-7-eleven.webp"),
     overlay: "green",
   },
   {
@@ -290,7 +293,7 @@ export const deals: Deal[] = [
     location: "Grapevine, TX",
     type: "Gas Station",
     slug: "shell",
-    img: "/assets/images/deal-shell.webp",
+    img: publicAsset("/assets/images/deal-shell.webp"),
     overlay: "orange",
   },
 ];
@@ -302,7 +305,7 @@ export const additionalDeals: Deal[] = [
     location: "Allen, TX",
     type: "Restaurant",
     slug: "outback-steakhouse",
-    img: "/assets/images/deal-outback.webp",
+    img: publicAsset("/assets/images/deal-outback.webp"),
     overlay: "grey",
   },
   {
@@ -310,7 +313,7 @@ export const additionalDeals: Deal[] = [
     location: "Fort Worth, TX",
     type: "Restaurant",
     slug: "whiskey-cake",
-    img: "/assets/images/deal-whiskey-cake.webp",
+    img: publicAsset("/assets/images/deal-whiskey-cake.webp"),
     overlay: "green",
   },
   {
@@ -318,7 +321,7 @@ export const additionalDeals: Deal[] = [
     location: "Grapevine, TX",
     type: "Retail",
     slug: "portillos",
-    img: "/assets/images/deal-portillos.webp",
+    img: publicAsset("/assets/images/deal-portillos.webp"),
     overlay: "orange",
   },
 ];
@@ -349,7 +352,7 @@ export const propertiesPage = {
 export const closing = {
   lines: ["What We Built for Ourselves", "We Now Build for You"],
   cta: "START INVESTING",
-  video: "/assets/videos/closing.mp4",
+  video: publicAsset("/assets/videos/closing.mp4"),
 };
 
 /* ------------------------------------------------------------------ */
@@ -516,35 +519,35 @@ export const about = {
     intro:
       "A strong acquisition is never the work of one person. Our specialists bring their expertise together from the first review through closing and into ownership, allowing each stage to build on what came before. By the time a property reaches you, it reflects the judgment of the entire firm.",
     members: [
-      { name: "Asim Shamim", role: "Founder", img: "/assets/images/team-01.webp" },
-      { name: "Hisham Ahmad", role: "Co-President", img: "/assets/images/team-02.webp" },
-      { name: "Rehan Nazar", role: "Co-President", img: "/assets/images/team-03.webp" },
+      { name: "Asim Shamim", role: "Founder", img: publicAsset("/assets/images/team-01.webp") },
+      { name: "Hisham Ahmad", role: "Co-President", img: publicAsset("/assets/images/team-02.webp") },
+      { name: "Rehan Nazar", role: "Co-President", img: publicAsset("/assets/images/team-03.webp") },
       {
         name: "Sadia Khan",
         role: "Chief Operating Officer",
-        img: "/assets/images/team-04.webp",
+        img: publicAsset("/assets/images/team-04.webp"),
       },
       {
         name: "Jawad Khan",
         role: "Investment Sales Associate",
-        img: "/assets/images/team-05.webp",
+        img: publicAsset("/assets/images/team-05.webp"),
       },
       {
         name: "Beck Spitler",
         role: "Investment Sales Associate",
-        img: "/assets/images/team-02.webp",
+        img: publicAsset("/assets/images/team-02.webp"),
       },
       {
         name: "Vishnu Rajan",
         role: "INVESTMENT SALES ASSOCIATE",
-        img: "/assets/images/team-03.webp",
+        img: publicAsset("/assets/images/team-03.webp"),
       },
-      { name: "Jason R. Stancil", role: "General Counsel", img: "/assets/images/team-04.webp" },
-      { name: "Hunter Hines", role: "Property Manager", img: "/assets/images/team-05.webp" },
+      { name: "Jason R. Stancil", role: "General Counsel", img: publicAsset("/assets/images/team-04.webp") },
+      { name: "Hunter Hines", role: "Property Manager", img: publicAsset("/assets/images/team-05.webp") },
     ],
-    hero: "/assets/images/about-hero.webp",
-    storyImage: "/assets/images/about-story.webp",
-    journeyImage: "/assets/images/about-journey.webp",
+    hero: publicAsset("/assets/images/about-hero.webp"),
+    storyImage: publicAsset("/assets/images/about-story.webp"),
+    journeyImage: publicAsset("/assets/images/about-journey.webp"),
   },
 };
 
@@ -554,7 +557,7 @@ export const about = {
 export const contact = {
   title: "Connect With Our Team",
   badge: "contact us",
-  heroImage: "/assets/images/contact-hero.webp",
+  heroImage: publicAsset("/assets/images/contact-hero.webp"),
   fields: {
     name: "Name*",
     email: "Email*",

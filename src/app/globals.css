@@ -3,18 +3,6 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------
-   Fonts — the reference uses a single variable family ("Aspekta").
-   Self-hosted so the build has no third-party dependency.
------------------------------------------------------------------- */
-@font-face {
-  font-family: "Aspekta Variable Variable";
-  src: url("/fonts/aspekta-variable.woff2") format("woff2-variations");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* ------------------------------------------------------------------
    Design tokens (hex values recovered from the reference stylesheet)
 ------------------------------------------------------------------ */
 :root {
@@ -57,7 +45,7 @@
   body {
     background: var(--paper);
     color: var(--ink);
-    font-family: "Aspekta Variable Variable", sans-serif;
+    font-family: var(--font-aspekta), sans-serif;
     font-weight: 400;
     letter-spacing: -0.02em;
     overflow-x: hidden;
