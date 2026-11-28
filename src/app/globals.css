@@ -1,0 +1,320 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Fonts — the reference uses a single variable family ("Aspekta").
+   Self-hosted so the build has no third-party dependency.
+------------------------------------------------------------------ */
+@font-face {
+  font-family: "Aspekta Variable Variable";
+  src: url("/fonts/aspekta-variable.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------------
+   Design tokens (hex values recovered from the reference stylesheet)
+------------------------------------------------------------------ */
+:root {
+  --paper: #fbfbfb;
+  --ink: #0a0501;
+  --black: #000000;
+  --accent: #c83e07;
+  --accent-live: #e85102;
+  --muted: #534f4d;
+  --line: #e2e2e2;
+  --cream: #f4f4e8;
+  --lime: #d1ff00;
+  --grey-1: #686868;
+  --grey-2: #b8b8b8;
+  --night-1: #050505;
+  --night-2: #121212;
+  --night-3: #1c1e19;
+
+  --shell: 1920px;
+  --gutter: 32px;
+}
+
+@media (max-width: 719.98px) {
+  :root {
+    --gutter: 16px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------ */
+@layer base {
+  html {
+    font-size: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: initial;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Aspekta Variable Variable", sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    overflow-x: hidden;
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--paper);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Layout shell — every full-bleed section caps at 1920px
+------------------------------------------------------------------ */
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: var(--shell);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Typography presets — extracted 1:1 from the reference
+   (desktop base, then tablet + mobile overrides)
+------------------------------------------------------------------ */
+@layer components {
+  .t-h1,
+  .t-h2,
+  .t-h3,
+  .t-body-lg,
+  .t-body,
+  .t-nav,
+  .t-label,
+  .t-eyebrow,
+  .t-badge,
+  .t-stat,
+  .t-small {
+    font-weight: 400;
+    margin: 0;
+  }
+
+  /* H1 — hero */
+  .t-h1 {
+    font-size: 4.93rem;
+    line-height: 1em;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  /* Display heading — 3.5rem */
+  .t-h2 {
+    font-size: 3.5rem;
+    line-height: 1.1em;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+
+  /* Section heading — 2.5rem */
+  .t-h3 {
+    font-size: 2.5rem;
+    line-height: 1.2em;
+    letter-spacing: -0.04em;
+    color: var(--black);
+  }
+
+  /* Sub heading — 1.5rem */
+  .t-stat {
+    font-size: 1.5rem;
+    line-height: 1.2em;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  /* Large body — 1.1rem */
+  .t-body-lg {
+    font-size: 1.1rem;
+    line-height: 1.3em;
+    letter-spacing: -0.02em;
+    color: var(--muted);
+  }
+
+  /* Body — 1rem */
+  .t-body {
+    font-size: 1rem;
+    line-height: 1.23em;
+    letter-spacing: -0.02em;
+    color: var(--black);
+  }
+
+  /* Nav / button label — 15px uppercase */
+  .t-nav {
+    font-size: 15px;
+    line-height: 1.1em;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  /* Small label — 0.88rem uppercase */
+  .t-label {
+    font-size: 0.88rem;
+    line-height: 1.1em;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  /* Badge / eyebrow — 1.13rem uppercase */
+  .t-eyebrow {
+    font-size: 1.13rem;
+    line-height: 1em;
+    letter-spacing: 0em;
+    text-transform: uppercase;
+    color: var(--paper);
+  }
+
+  /* Badge — 1.25rem */
+  .t-badge {
+    font-size: 1.25rem;
+    line-height: 1em;
+    letter-spacing: -0.03em;
+    color: var(--paper);
+  }
+
+  /* Micro — 0.75rem */
+  .t-small {
+    font-size: 0.75rem;
+    line-height: 1.1em;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+  }
+}
+
+/* Reference breakpoint overrides ------------------------------- */
+@media (max-width: 1199.98px) {
+  .t-h1 {
+    font-size: 3.69rem;
+  }
+  .t-h2 {
+    font-size: 2.63rem;
+  }
+  .t-h3 {
+    font-size: 2rem;
+  }
+  .t-stat {
+    font-size: 1.5rem;
+  }
+  .t-body-lg {
+    font-size: 1.13rem;
+  }
+  .t-body {
+    font-size: 16px;
+  }
+  .t-label {
+    font-size: 14px;
+  }
+  .t-eyebrow {
+    font-size: 18px;
+  }
+  .t-badge {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 719.98px) {
+  .t-h1 {
+    font-size: 2.94rem;
+  }
+  .t-h2 {
+    font-size: 4rem;
+  }
+  .t-h3 {
+    font-size: 3rem;
+  }
+  .t-body-lg {
+    font-size: 1.13rem;
+  }
+  .t-body {
+    font-size: 15px;
+  }
+  .t-label {
+    font-size: 10px;
+  }
+  .t-eyebrow {
+    font-size: 16px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Utilities
+------------------------------------------------------------------ */
+@layer utilities {
+  .balance {
+    text-wrap: balance;
+  }
+  .blend-multiply {
+    mix-blend-mode: multiply;
+  }
+  .blend-difference {
+    mix-blend-mode: difference;
+  }
+  .blend-exclusion {
+    mix-blend-mode: exclusion;
+  }
+}
+
+/* Marquee for the tenant logos */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+.marquee-track:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Fade-up entrance used by scroll reveals (JS adds .is-visible) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
